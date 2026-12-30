@@ -1,0 +1,81 @@
+@font-face { font-family: "Saira Semi Condensed"; font-weight: 400; font-display: swap; src: url("fonts/saira-semi-condensed-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Saira Semi Condensed"; font-weight: 500; font-display: swap; src: url("fonts/saira-semi-condensed-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Saira Semi Condensed"; font-weight: 600; font-display: swap; src: url("fonts/saira-semi-condensed-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --ground: #150b2a;
+  --ink: #f4effa;
+  --muted: #c9bedb;
+  --pink: #ff5fc4;
+  --focus: #35e0ee;
+  --line: #3a2a5e;
+  --gutter: 32px;
+}
+
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+body { background: var(--ground); color: var(--ink); font: 18px/1.5 "Saira Semi Condensed", system-ui, sans-serif; }
+img { display: block; width: 100%; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--pink); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 8px 20px; border: 1px solid var(--pink); background: var(--ground); font-weight: 600; }
+.btn-primary { background: var(--pink); color: var(--ground); }
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+
+/* Every picture has a twin with the cabinets lit, shown while the game runs. */
+.lit { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; }
+.running .lit { opacity: 1; }
+
+.hero { position: relative; height: 100svh; min-height: 560px; }
+.hero-picture { position: absolute; inset: 0; }
+.hero-picture img { height: 100%; object-fit: cover; }
+.hero-picture picture:first-child { display: block; height: 100%; }
+.hero-copy { position: absolute; top: 40%; left: 50%; width: min(380px, 40vw); transform: translateX(-50%); display: grid; justify-items: center; gap: 16px; text-align: center; }
+.hero-copy p { font-size: 22px; line-height: 1.35; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+.game-switch { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; }
+.track { width: 44px; height: 24px; padding: 3px; border: 1px solid var(--ink); }
+.track::before { content: ""; display: block; width: 16px; height: 16px; background: var(--ink); transition: transform 0.2s; }
+.running .track { border-color: var(--pink); background: var(--pink); }
+.running .track::before { background: var(--ground); transform: translateX(20px); }
+
+/* --scale and --shift crop the picture; the names follow their cabinet (38.9% and 71.3% of the picture). */
+.cabinets { --scale: 1; --shift: 0%; overflow: hidden; }
+.cabinets-picture { position: relative; left: var(--shift); width: calc(100% * var(--scale)); }
+.cabinets-picture img { height: auto; aspect-ratio: 2400 / 1226; object-fit: cover; object-position: top; }
+.names { position: relative; height: 96px; font-size: 24px; font-weight: 600; }
+.names a { position: absolute; top: 24px; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; transform: translateX(-50%); }
+.maidxr { left: calc(38.9% * var(--scale) + var(--shift)); }
+.wacvr { left: calc(71.3% * var(--scale) + var(--shift)); }
+
+.project { max-width: 1184px; margin: 0 auto; padding: 48px var(--gutter) 96px; }
+.project ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 0; list-style: none; }
+.project a { display: grid; justify-items: center; gap: 16px; padding: 24px 8px; font-size: 20px; font-weight: 500; text-align: center; }
+.project svg { width: 40px; height: 40px; color: var(--pink); }
+
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 16px var(--gutter); border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+footer a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  :root { --gutter: 16px; }
+  .hero { height: auto; min-height: 0; }
+  .hero-picture { position: relative; aspect-ratio: 1; }
+  .hero-picture img { object-position: 50% 30%; }
+  .hero-copy { position: static; width: auto; transform: none; padding: 24px var(--gutter) 40px; }
+  .cabinets { --scale: 1.5; --shift: -26%; }
+  .project { padding-block: 24px 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit, .track::before { transition: none; }
+}
+
+@media (max-width: 600px) {
+  .project ul { grid-template-columns: 1fr 1fr; }
+}
